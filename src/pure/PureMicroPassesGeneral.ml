@@ -1111,6 +1111,7 @@ let filter_useless ?(visit_all_binders : bool = false) (ctx : ctx)
 
       (** Whenever we visit a variable, we need to register the used variable *)
       method! visit_FVar _ vid = (FVar vid, FVarId.Set.singleton vid)
+
       method! visit_BVar _ _ = [%internal_error] span
 
       method! visit_lv_tpat _ used pat =

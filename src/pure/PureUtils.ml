@@ -193,13 +193,12 @@ class ['self] scoped_map_expr =
 
 (** A map visitor for expressions which distinguishes left-value patterns (bound
     in [Let] and [Match] branches, visited via [visit_lv_tpat]) from parameter
-    binders (in [Lambda] and [fun_body.inputs], visited via [visit_tpat]).
-    If [visit_all_binders] is true, parameter binders are also visited via
+    binders (in [Lambda] and [fun_body.inputs], visited via [visit_tpat]). If
+    [visit_all_binders] is true, parameter binders are also visited via
     [visit_lv_tpat]. *)
 class ['self] map_lv_expr (visit_all_binders : bool) =
   object (self : 'self)
     inherit [_] map_expr
-
     method visit_lv_tpat : 'env -> tpat -> tpat = self#visit_tpat
 
     method! visit_Let env monadic pat bound next =
@@ -234,12 +233,11 @@ class ['self] map_lv_expr (visit_all_binders : bool) =
 
 (** A mapreduce visitor for expressions which distinguishes left-value patterns
     (bound in [Let] and [Match] branches, visited via [visit_lv_tpat]) from
-    parameter binders (in [Lambda] and [fun_body.inputs], visited via [visit_tpat]),
-    and visits the continuation ([next] in [Let], [branch] in [match_branch],
-    [body] in [Lambda]) before visiting the left-value pattern with the
-    continuation's accumulated result.
-    If [visit_all_binders] is true, parameter binders are also visited via
-    [visit_lv_tpat]. *)
+    parameter binders (in [Lambda] and [fun_body.inputs], visited via
+    [visit_tpat]), and visits the continuation ([next] in [Let], [branch] in
+    [match_branch], [body] in [Lambda]) before visiting the left-value pattern
+    with the continuation's accumulated result. If [visit_all_binders] is true,
+    parameter binders are also visited via [visit_lv_tpat]. *)
 class virtual ['self] mapreduce_lv_expr (visit_all_binders : bool) =
   object (self : 'self)
     inherit [_] mapreduce_expr
@@ -617,8 +615,8 @@ let filter_tpat (span : Meta.span) (keep : fvar -> bool) (lv : tpat) :
   let lv, all_dummies = lv_visitor#visit_tpat () lv in
   (lv, all_dummies ())
 
-let filter_tpat_vars (span : Meta.span) (keep : fvar -> bool) (lv : tpat) :
-    tpat =
+let filter_tpat_vars (span : Meta.span) (keep : fvar -> bool) (lv : tpat) : tpat
+    =
   fst (filter_tpat span keep lv)
 
 let filter_tpat_by_fvars (span : Meta.span) (used_vars : FVarId.Set.t)

@@ -11,7 +11,7 @@ pub fn loop_borrow_unit(mut n: i32) -> i32 {
     loop {
         ru = borrow_unit(&mut x);
         if n <= 0 {
-            // 
+            //
             break;
         }
         x.0 += 1;

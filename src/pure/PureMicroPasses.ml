@@ -239,7 +239,9 @@ let passes :
       We do this now, because e.g. `apply_beta_reduction` or `loops_to_recursive have run.
       These passes required that lambdas and function definitions did not have ignored 
       binders. *)
-    (None, "unit_vars_to_unit (pass 2)", unit_vars_to_unit ~visit_all_binders:true);
+    ( None,
+      "unit_vars_to_unit (pass 2)",
+      unit_vars_to_unit ~visit_all_binders:true );
   ]
 
 (** Apply all the micro-passes to a function.
